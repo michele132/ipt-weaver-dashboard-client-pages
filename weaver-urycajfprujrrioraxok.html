@@ -372,7 +372,7 @@ dash.calc('roster', {
       /* producers: also match 1:1 titles that use only their first name (e.g. "Zach and David") */
       const prod = p.section === 'sales';
       /* producers: a saved fallback from a group sales meeting doesn't count either */
-      const fbT = String(fbOk ? (p.fallback_last_title || '') : '').toLowerCase();
+      const fbT = String(p.fallback_last_title || '').toLowerCase();
       const fbOk = !prod || !(groupWords.some((w) => fbT.includes(w)) || /sales (meeting|call|team)|cl sales/.test(fbT));
       const first = String(p.name || '').trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, '');
       const firstRe = prod && first.length > 2 ? new RegExp('\\b' + first + '\\b') : null;
